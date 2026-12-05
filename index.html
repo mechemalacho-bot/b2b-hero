@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,17 +83,14 @@ td button{margin:2px}
 </style>
 </head>
 <body>
-
 <header class="topbar">
   <a href="#" class="logo" style="text-decoration:none">B2B <span>HERO</span></a>
   <nav class="navlinks">
     <a href="#how">How it works</a>
     <a href="#roles">Specialists</a>
     <a href="#contact">Contact</a>
-    <button type="button" class="navbtn" onclick="showAdmin()">Admin Login</button>
   </nav>
 </header>
-
 <main id="publicSite">
   <section class="hero">
     <div class="hero-inner">
@@ -110,7 +108,6 @@ td button{margin:2px}
       </div>
     </div>
   </section>
-
   <section class="section" id="how">
     <h2>A smarter way to grow</h2>
     <p class="sub">A straightforward process that connects ambitious B2B companies with specialised marketing talent.</p>
@@ -120,7 +117,6 @@ td button{margin:2px}
       <article class="card"><h3>03. Start growing</h3><p>Work with your chosen specialist and keep your marketing activity focused on results.</p></article>
     </div>
   </section>
-
   <section class="section" id="roles">
     <h2>Specialist marketing roles</h2>
     <p class="sub">Access support across the key channels that help B2B businesses attract and convert customers.</p>
@@ -131,7 +127,6 @@ td button{margin:2px}
       <span class="role">Growth Marketing</span><span class="role">Content Marketing</span>
     </div>
   </section>
-
   <section class="cta" id="contact">
     <h2>Tell us what your business needs.</h2>
     <p>Complete this short enquiry form and our team can follow up with you.</p>
@@ -155,7 +150,6 @@ td button{margin:2px}
     </form>
   </section>
 </main>
-
 <footer>
   <strong>B2B HERO</strong><br>
   Helping B2B start-up companies find highly specialised freelance marketers to help them grow.<br>
@@ -164,13 +158,11 @@ td button{margin:2px}
   Phone: +49 5331 8327360<br>
   <span style="color:#9ba7b9">WEBSITE DESIGN BY SENNA STUDIO</span>
 </footer>
-
 <section id="admin" class="admin-shell hidden">
   <div class="admin-head">
     <div><div class="logo">B2B <span>HERO</span> ADMIN</div><small>Private business outreach workspace</small></div>
     <div><span id="userLabel" class="muted" style="color:#dce3ee"></span> <button class="secondary smallbtn" id="signOutBtn">Sign out</button></div>
   </div>
-
   <div id="authArea">
     <div class="authbox">
       <h2 id="authHeading">Admin sign in</h2>
@@ -185,7 +177,6 @@ td button{margin:2px}
       <p class="muted" style="font-size:11px">Only sign up if you are setting up your own workspace. Keep your login credentials private.</p>
     </div>
   </div>
-
   <div id="dashboardArea" class="hidden">
     <div class="admin-layout">
       <aside class="sidebar">
@@ -195,10 +186,8 @@ td button{margin:2px}
         <button class="side-btn" data-page="opportunities">Opportunities</button>
         <button class="side-btn" data-page="messages">Message centre</button>
       </aside>
-
       <div class="admin-main">
         <div id="appMessage" class="notice hidden"></div>
-
         <section class="admin-page" id="page-overview">
           <div class="admin-title"><div><h1>Dashboard overview</h1><p>Your business outreach at a glance.</p></div><button class="primary" onclick="showPage('companies')">Manage companies</button></div>
           <div class="stats">
@@ -215,7 +204,6 @@ td button{margin:2px}
           </div>
           <div class="panel"><h3>Recent companies</h3><div id="recentCompanies" class="muted">No companies added yet.</div></div>
         </section>
-
         <section class="admin-page hidden" id="page-companies">
           <div class="admin-title"><div><h1>Company directory</h1><p>Manage your European, US and other business prospects.</p></div><button class="primary" onclick="document.getElementById('companyFormPanel').scrollIntoView({behavior:'smooth'})">+ Add company</button></div>
           <div class="panel" id="companyFormPanel">
@@ -234,7 +222,6 @@ td button{margin:2px}
               <button class="primary" type="submit">Save company</button>
             </form>
           </div>
-
           <div class="panel">
             <h3>Import and export</h3>
             <p class="muted">Import a CSV with columns such as company, contact, email, country, industry, website, stage and notes. The company column is required.</p>
@@ -246,7 +233,6 @@ td button{margin:2px}
             </div>
             <div class="muted" id="importFeedback"></div>
           </div>
-
           <div class="panel">
             <h3>All companies</h3>
             <div class="toolbar">
@@ -258,7 +244,6 @@ td button{margin:2px}
             <div class="tablewrap"><table><thead><tr><th>Company</th><th>Contact</th><th>Country</th><th>Industry</th><th>Stage</th><th>Actions</th></tr></thead><tbody id="companiesBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
           </div>
         </section>
-
         <section class="admin-page hidden" id="page-opportunities">
           <div class="admin-title"><div><h1>Opportunities</h1><p>Track potential business partnerships and transactions.</p></div></div>
           <div class="panel">
@@ -277,7 +262,6 @@ td button{margin:2px}
           </div>
           <div class="panel"><h3>Opportunity pipeline</h3><div class="tablewrap"><table><thead><tr><th>Title</th><th>Type</th><th>Company</th><th>Value</th><th>Status</th><th>Action</th></tr></thead><tbody id="opportunitiesBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></div>
         </section>
-
         <section class="admin-page hidden" id="page-messages">
           <div class="admin-title"><div><h1>Message centre</h1><p>Prepare relevant, personalised business outreach.</p></div></div>
           <div class="panel">
@@ -290,11 +274,9 @@ td button{margin:2px}
               <div class="field full"><label>Email subject</label><input id="messageSubject" value="Business opportunity | B2B HERO"></div>
               <div class="field full"><label>Message</label><textarea id="messageBody" style="min-height:190px">Hello,
 I hope you are doing well.
-
 I am reaching out from B2B HERO to explore a potential business conversation with your company.
 
 I would be pleased to share more information and learn whether this opportunity is relevant to your current priorities.
-
 Would you be open to a brief conversation?
 Kind regards,
 B2B HERO
@@ -312,12 +294,10 @@ mechemalacho@gmail.com</textarea></div>
     </div>
   </div>
 </section>
-
 <script>
 const SUPABASE_URL = "https://soitlfluspgwuiktmnac.supabase.co";
 const SUPABASE_KEY = "sb_publishable_GgUidxWmNuycUnzXjamc-A_o9lhMx8D";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 let currentUser = null;
 let companies = [];
 let opportunities = [];
@@ -329,7 +309,6 @@ const showNotice = (id, message, type="") => {
 };
 const hideNotice = id => $(id).classList.add("hidden");
 const formData = form => Object.fromEntries(new FormData(form).entries());
-
 function showAdmin(){
   $("publicSite").classList.add("hidden");
   $("admin").classList.remove("hidden");
@@ -348,7 +327,6 @@ function showPage(name){
   if(name==="opportunities") renderOpportunities();
 }
 document.querySelectorAll(".side-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
 function setAuthMode(signup){
   isSignup=signup;
   $("authHeading").textContent=signup?"Create your admin account":"Admin sign in";
@@ -358,7 +336,6 @@ function setAuthMode(signup){
   $("authPassword").autocomplete=signup?"new-password":"current-password";
 }
 $("authSwitch").addEventListener("click",e=>{e.preventDefault();setAuthMode(!isSignup);hideNotice("authMessage");});
-
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault(); hideNotice("authMessage");
   const email=$("authEmail").value.trim(), password=$("authPassword").value;
@@ -377,7 +354,6 @@ $("authForm").addEventListener("submit",async e=>{
   }catch(err){showNotice("authMessage",err.message||"Authentication failed.","error");}
   finally{$("authSubmit").disabled=false;}
 });
-
 async function enterWorkspace(user){
   currentUser=user;
   $("authArea").classList.add("hidden");
@@ -395,7 +371,6 @@ async function signOut(){
   showAdmin();
 }
 $("signOutBtn").addEventListener("click",signOut);
-
 async function loadAll(){
   await Promise.all([loadCompanies(),loadOpportunities()]);
   updateStats();
@@ -460,7 +435,6 @@ function renderCompanies(){
     </tr>`).join(""):`<tr><td colspan="6" class="muted">No matching companies found.</td></tr>`;
 }
 ["companySearch","countryFilter","industryFilter","stageFilter"].forEach(id=>$(id).addEventListener("input",renderCompanies));
-
 $("companyForm").addEventListener("submit",async e=>{
   e.preventDefault();
   if(!currentUser)return;
@@ -508,7 +482,6 @@ async function deleteOpportunity(id){
   await loadOpportunities();renderOpportunities();
   showNotice("appMessage","Opportunity deleted.","success");
 }
-
 /* CSV import/export */
 function parseCSV(text){
   const rows=[];let row=[],cell="",quoted=false;
@@ -566,7 +539,6 @@ $("templateBtn").addEventListener("click",()=>downloadCSV("b2b-hero-company-temp
   ["company","contact","email","country","industry","website","stage","notes"],
   ["Example Company","Jane Smith","jane@example.com","Germany","Technology","https://example.com","New","Public business contact"]
 ]));
-
 /* Message preparation */
 $("personaliseBtn").addEventListener("click",()=>{
   const name=$("messageCompany").value.trim()||"your company";
@@ -576,7 +548,6 @@ $("personaliseBtn").addEventListener("click",()=>{
 I hope you are doing well.
 
 I am reaching out from B2B HERO to explore ${opportunity} with ${name}.
-
 I would be pleased to share more information and learn whether this is relevant to your current business priorities.
 Would you be open to a brief conversation?
 Kind regards,
@@ -594,7 +565,6 @@ $("openEmailBtn").addEventListener("click",()=>{
   const url="mailto:"+encodeURIComponent(email)+"?subject="+encodeURIComponent($("messageSubject").value)+"&body="+encodeURIComponent($("messageBody").value);
   window.location.href=url;
 });
-
 /* Public enquiry form */
 $("clientForm").addEventListener("submit",e=>{
   e.preventDefault();
@@ -605,7 +575,6 @@ $("clientForm").addEventListener("submit",e=>{
   $("clientFeedback").className="notice success";
   window.location.href=url;
 });
-
 /* Restore existing Supabase session */
 async function initialise(){
   if(location.hash==="#admin"||location.hash.startsWith("#admin?"))showAdmin();
