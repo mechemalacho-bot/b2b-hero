@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,109 +6,41 @@
 <meta name="theme-color" content="#111d32">
 <title>B2B HERO | Business Outreach Workspace</title>
 
-<script
-  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
-  onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+ onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 
 <style>
-:root {
-  font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  color: #182235;
-  background: #f4f6fa;
-}
-* { box-sizing: border-box; }
-body { margin: 0; }
-header {
-  background: #111d32;
-  color: white;
-  padding: 18px max(18px,calc((100% - 1050px)/2));
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.logo { font-size: 22px; font-weight: 800; }
-.wrap { max-width: 1050px; margin: 24px auto; padding: 0 15px; }
-.panel {
-  background: white;
-  border: 1px solid #e3e8f0;
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 16px;
-  box-shadow: 0 5px 18px #17243a08;
-}
-h1 { font-size: 25px; margin: 0 0 8px; }
-h2 { font-size: 19px; margin: 0 0 12px; }
-p { color: #637087; margin: 5px 0 12px; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 12px;
-}
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 650;
-  margin: 9px 0 5px;
-}
-input,select,textarea {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #d7deea;
-  border-radius: 9px;
-  font: inherit;
-  background: white;
-  color: #182235;
-}
-textarea { min-height: 75px; }
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 15px;
-  background: #2457d6;
-  color: white;
-  font-weight: 700;
-  cursor: pointer;
-}
-button:disabled { opacity: .6; cursor: wait; }
-button.alt { background: #edf1fa; color: #23324e; }
-button.del { background: #fff0f0; color: #a12b2b; }
-.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
-.notice {
-  padding: 11px 13px;
-  border-radius: 9px;
-  background: #eef4ff;
-  color: #23417a;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
-}
-.error { background: #fff0f0; color: #a12b2b; }
-.ok { background: #eaf8ef; color: #176337; }
-.hidden { display: none !important; }
-.muted { font-size: 12px; color: #69758a; }
-.tablewrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-td,th { text-align: left; padding: 9px 7px; border-bottom: 1px solid #e6eaf1; vertical-align: top; }
-th { font-size: 11px; color: #69758a; text-transform: uppercase; }
-footer {
-  background: white;
-  border-top: 1px solid #e3e8f0;
-  text-align: left;
-  padding: 22px 16px;
-  font-size: 13px;
-}
-.footergrid {
-  max-width: 1050px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 18px;
-}
-@media(max-width:600px) {
-  .panel { padding: 15px; }
-  table { font-size: 12px; }
-}
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#182235;background:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#111d32;color:white;padding:18px max(18px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800}
+.wrap{max-width:1050px;margin:24px auto;padding:0 15px}
+.panel{background:white;border:1px solid #e3e8f0;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #17243a08}
+h1{font-size:25px;margin:0 0 8px}
+h2{font-size:19px;margin:0 0 12px}
+p{color:#637087;margin:5px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d7deea;border-radius:9px;font:inherit;background:white;color:#182235}
+textarea{min-height:75px}
+button{border:0;border-radius:9px;padding:11px 15px;background:#2457d6;color:white;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+button.alt{background:#edf1fa;color:#23324e}
+button.del{background:#fff0f0;color:#a12b2b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.notice{padding:11px 13px;border-radius:9px;background:#eef4ff;color:#23417a;margin:12px 0;overflow-wrap:anywhere}
+.error{background:#fff0f0;color:#a12b2b}
+.ok{background:#eaf8ef;color:#176337}
+.hidden{display:none!important}
+.muted{font-size:12px;color:#69758a}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #e6eaf1;vertical-align:top}
+th{font-size:11px;color:#69758a;text-transform:uppercase}
+footer{background:white;border-top:1px solid #e3e8f0;text-align:left;padding:22px 16px;font-size:13px}
+.footergrid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+@media(max-width:600px){.panel{padding:15px}table{font-size:12px}}
 </style>
 </head>
 
@@ -126,39 +57,26 @@ footer {
 
 <section class="panel">
   <h1>Your business dashboard</h1>
-  <p>
-    Manage company relationships, track opportunities and prepare
-    professional outreach. Sign in to access your private workspace.
-  </p>
+  <p>Manage company relationships, track opportunities and prepare professional outreach. Sign in to access your private workspace.</p>
 
-  <div id="notice" class="notice" role="status" aria-live="polite">
-    Checking the connection...
-  </div>
+  <div id="notice" class="notice" role="status" aria-live="polite">Checking the connection...</div>
 
   <div id="authArea">
     <div class="grid">
       <div>
         <label for="email">Email address</label>
-        <input id="email" type="email" autocomplete="email"
-          placeholder="you@example.com">
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
       </div>
       <div>
         <label for="password">Password</label>
-        <input id="password" type="password"
-          autocomplete="current-password"
-          placeholder="At least 8 characters">
+        <input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
       </div>
     </div>
-
     <div class="actions">
       <button id="createAccount" type="button">Create account</button>
       <button id="signIn" class="alt" type="button">Sign in</button>
     </div>
-
-    <p class="muted">
-      If email confirmation is required, check your inbox,
-      confirm your address, then return here and sign in.
-    </p>
+    <p class="muted">If email confirmation is required, check your inbox, confirm your address, then return here and sign in.</p>
   </div>
 
   <div id="sessionArea" class="hidden actions">
@@ -171,32 +89,13 @@ footer {
 
   <section class="panel">
     <h2>Add a company</h2>
-
     <div class="grid">
-      <div>
-        <label for="coName">Company name *</label>
-        <input id="coName">
-      </div>
-      <div>
-        <label for="coContact">Contact person</label>
-        <input id="coContact">
-      </div>
-      <div>
-        <label for="coEmail">Contact email</label>
-        <input id="coEmail" type="email">
-      </div>
-      <div>
-        <label for="coCountry">Country</label>
-        <input id="coCountry">
-      </div>
-      <div>
-        <label for="coIndustry">Industry</label>
-        <input id="coIndustry">
-      </div>
-      <div>
-        <label for="coWebsite">Website</label>
-        <input id="coWebsite" placeholder="https://">
-      </div>
+      <div><label for="coName">Company name *</label><input id="coName"></div>
+      <div><label for="coContact">Contact person</label><input id="coContact"></div>
+      <div><label for="coEmail">Contact email</label><input id="coEmail" type="email"></div>
+      <div><label for="coCountry">Country</label><input id="coCountry"></div>
+      <div><label for="coIndustry">Industry</label><input id="coIndustry"></div>
+      <div><label for="coWebsite">Website</label><input id="coWebsite" placeholder="https://"></div>
       <div>
         <label for="coStage">Stage</label>
         <select id="coStage">
@@ -209,10 +108,8 @@ footer {
         </select>
       </div>
     </div>
-
     <label for="coNotes">Notes</label>
     <textarea id="coNotes"></textarea>
-
     <div class="actions">
       <button id="saveCompany" type="button">Save company</button>
     </div>
@@ -225,12 +122,8 @@ footer {
 
   <section class="panel">
     <h2>Add an opportunity</h2>
-
     <div class="grid">
-      <div>
-        <label for="opTitle">Title *</label>
-        <input id="opTitle">
-      </div>
+      <div><label for="opTitle">Title *</label><input id="opTitle"></div>
       <div>
         <label for="opType">Type</label>
         <select id="opType">
@@ -242,14 +135,8 @@ footer {
           <option>Other</option>
         </select>
       </div>
-      <div>
-        <label for="opCompany">Company</label>
-        <input id="opCompany">
-      </div>
-      <div>
-        <label for="opValue">Estimated value</label>
-        <input id="opValue">
-      </div>
+      <div><label for="opCompany">Company</label><input id="opCompany"></div>
+      <div><label for="opValue">Estimated value</label><input id="opValue"></div>
       <div>
         <label for="opStatus">Status</label>
         <select id="opStatus">
@@ -262,10 +149,8 @@ footer {
         </select>
       </div>
     </div>
-
     <label for="opNotes">Notes</label>
     <textarea id="opNotes"></textarea>
-
     <div class="actions">
       <button id="saveOpportunity" type="button">Save opportunity</button>
     </div>
@@ -278,23 +163,11 @@ footer {
 
   <section class="panel">
     <h2>Outreach message draft</h2>
-    <p>
-      Prepare a message and open it in your email app.
-      It is not sent automatically.
-    </p>
-
+    <p>Prepare a message and open it in your email app. It is not sent automatically.</p>
     <div class="grid">
-      <div>
-        <label for="recipient">Recipient email</label>
-        <input id="recipient" type="email">
-      </div>
-      <div>
-        <label for="mailSubject">Subject</label>
-        <input id="mailSubject"
-          value="Potential business collaboration">
-      </div>
+      <div><label for="recipient">Recipient email</label><input id="recipient" type="email"></div>
+      <div><label for="mailSubject">Subject</label><input id="mailSubject" value="Potential business collaboration"></div>
     </div>
-
     <label for="mailBody">Message</label>
     <textarea id="mailBody" style="min-height:150px">Hello,
 
@@ -303,7 +176,6 @@ I am reaching out to explore a possible business conversation or collaboration w
 If this is relevant, please direct me to the appropriate person.
 
 Kind regards</textarea>
-
     <div class="actions">
       <button id="emailDraft" type="button">Open email draft</button>
       <button id="copyDraft" class="alt" type="button">Copy message</button>
@@ -320,22 +192,12 @@ Kind regards</textarea>
       <p>Business outreach workspace.</p>
       <small>Use contact details responsibly and respect opt-out requests.</small>
     </div>
-
     <div>
       <strong>Headquarters</strong>
       <p>Sophienstraße 40, 38118 Braunschweig, Germany</p>
-      <div>
-        Website: Your own domain can be added after deployment.
-        The supplied b2b-hero.com address is already used by another business.
-      </div>
-      <div>
-        Email:
-        <a href="mailto:mechemalacho@gmail.com">mechemalacho@gmail.com</a>
-      </div>
-      <div>
-        Phone:
-        <a href="tel:+4953318327360">+49 5331 8327360</a>
-      </div>
+      <div>Website: Your own domain can be added after deployment. The supplied b2b-hero.com address is already used by another business.</div>
+      <div>Email: <a href="mailto:mechemalacho@gmail.com">mechemalacho@gmail.com</a></div>
+      <div>Phone: <a href="tel:+4953318327360">+49 5331 8327360</a></div>
     </div>
   </div>
 </footer>
@@ -343,14 +205,10 @@ Kind regards</textarea>
 <script>
 "use strict";
 
-/* YOUR EXISTING SUPABASE PROJECT DETAILS */
-const SUPABASE_URL =
-  "https://soitlfluspgwuiktmnac.supabase.co";
+/* Supabase project details */
+const SUPABASE_URL = "https://soitlfluspgwuiktmnac.supabase.co";
+const SUPABASE_KEY = "sb_publishable_GgUidxWmNuycUnzXjamc-A_o9lhMx8D";
 
-const SUPABASE_KEY =
-  "sb_publishable_GgUidxWmNuycUnzXjamc-A_o9lhMx8D";
-
-/* Application setup */
 const $ = id => document.getElementById(id);
 let db = null;
 let busy = false;
@@ -374,29 +232,17 @@ function escapeHTML(value) {
 function getDatabase() {
   if (db) return db;
 
-  if (!window.supabase ||
-      typeof window.supabase.createClient !== "function") {
-    throw new Error(
-      "The Supabase library could not load. Check your internet connection and reload this page."
-    );
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    throw new Error("The Supabase library could not load. Check your internet connection and reload this page.");
   }
 
-  db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   return db;
 }
 
 function showError(error) {
   console.error("B2B HERO error:", error);
-  note(
-    error && error.message
-      ? error.message
-      : "Something went wrong. Please try again.",
-    "error"
-  );
+  note(error?.message || "Something went wrong. Please try again.", "error");
 }
 
 async function runButton(buttonId, task) {
@@ -420,30 +266,31 @@ async function runButton(buttonId, task) {
   }
 }
 
+/*
+  FIXED SESSION CHECK:
+  A visitor who has not signed in should receive null,
+  not an "Auth session missing!" error.
+*/
 async function getUser() {
   const client = getDatabase();
-  const { data, error } = await client.auth.getUser();
+  const { data, error } = await client.auth.getSession();
 
   if (error) throw error;
-  return data.user;
+
+  return data.session?.user ?? null;
 }
 
-/* Account and session */
+/* Account functions */
 async function signup() {
   const email = $("email").value.trim();
   const password = $("password").value;
 
   if (!email || password.length < 8) {
-    note(
-      "Enter a valid email address and a password of at least 8 characters.",
-      "error"
-    );
+    note("Enter a valid email address and a password of at least 8 characters.", "error");
     return;
   }
 
-  const client = getDatabase();
-
-  const { data, error } = await client.auth.signUp({
+  const { data, error } = await getDatabase().auth.signUp({
     email,
     password,
     options: {
@@ -456,10 +303,7 @@ async function signup() {
   if (data.session) {
     await refreshSession();
   } else {
-    note(
-      "Account request successful. Check your email for a confirmation link. Confirm your email, then sign in here.",
-      "ok"
-    );
+    note("Account request successful. Check your email for a confirmation link. Confirm your email, then sign in here.", "ok");
   }
 }
 
@@ -472,9 +316,7 @@ async function signin() {
     return;
   }
 
-  const client = getDatabase();
-
-  const { error } = await client.auth.signInWithPassword({
+  const { error } = await getDatabase().auth.signInWithPassword({
     email,
     password
   });
@@ -501,18 +343,14 @@ async function refreshSession() {
 }
 
 async function signout() {
-  const client = getDatabase();
-  const { error } = await client.auth.signOut();
-
+  const { error } = await getDatabase().auth.signOut();
   if (error) throw error;
   await refreshSession();
 }
 
 /* Companies */
 async function loadCompanies() {
-  const client = getDatabase();
-
-  const { data, error } = await client
+  const { data, error } = await getDatabase()
     .from("companies")
     .select("id,company,contact,email,country,stage")
     .order("created_at", { ascending: false });
@@ -529,17 +367,11 @@ async function loadCompanies() {
     '<tr><th>Company</th><th>Contact</th><th>Country</th><th>Stage</th><th></th></tr>' +
     data.map(row => `
       <tr>
-        <td>
-          <b>${escapeHTML(row.company)}</b><br>
-          ${escapeHTML(row.email || "")}
-        </td>
+        <td><b>${escapeHTML(row.company)}</b><br>${escapeHTML(row.email || "")}</td>
         <td>${escapeHTML(row.contact || "—")}</td>
         <td>${escapeHTML(row.country || "—")}</td>
         <td>${escapeHTML(row.stage || "New")}</td>
-        <td>
-          <button class="del" type="button"
-            data-company="${escapeHTML(row.id)}">Delete</button>
-        </td>
+        <td><button class="del" type="button" data-company="${escapeHTML(row.id)}">Delete</button></td>
       </tr>
     `).join("") +
     "</table></div>";
@@ -568,16 +400,11 @@ async function addCompany() {
     notes: $("coNotes").value.trim()
   };
 
-  const { error } = await getDatabase()
-    .from("companies")
-    .insert(row);
-
+  const { error } = await getDatabase().from("companies").insert(row);
   if (error) throw error;
 
-  [
-    "coName", "coContact", "coEmail", "coCountry",
-    "coIndustry", "coWebsite", "coNotes"
-  ].forEach(id => $(id).value = "");
+  ["coName","coContact","coEmail","coCountry","coIndustry","coWebsite","coNotes"]
+    .forEach(id => $(id).value = "");
 
   note("Company saved successfully.", "ok");
   await loadCompanies();
@@ -585,9 +412,7 @@ async function addCompany() {
 
 /* Opportunities */
 async function loadOpportunities() {
-  const client = getDatabase();
-
-  const { data, error } = await client
+  const { data, error } = await getDatabase()
     .from("opportunities")
     .select("id,title,type,company,value,status")
     .order("created_at", { ascending: false });
@@ -604,17 +429,11 @@ async function loadOpportunities() {
     '<tr><th>Opportunity</th><th>Company</th><th>Type</th><th>Status</th><th></th></tr>' +
     data.map(row => `
       <tr>
-        <td>
-          <b>${escapeHTML(row.title)}</b><br>
-          ${escapeHTML(row.value || "")}
-        </td>
+        <td><b>${escapeHTML(row.title)}</b><br>${escapeHTML(row.value || "")}</td>
         <td>${escapeHTML(row.company || "—")}</td>
         <td>${escapeHTML(row.type || "—")}</td>
         <td>${escapeHTML(row.status || "Researching")}</td>
-        <td>
-          <button class="del" type="button"
-            data-op="${escapeHTML(row.id)}">Delete</button>
-        </td>
+        <td><button class="del" type="button" data-op="${escapeHTML(row.id)}">Delete</button></td>
       </tr>
     `).join("") +
     "</table></div>";
@@ -641,14 +460,10 @@ async function addOpportunity() {
     notes: $("opNotes").value.trim()
   };
 
-  const { error } = await getDatabase()
-    .from("opportunities")
-    .insert(row);
-
+  const { error } = await getDatabase().from("opportunities").insert(row);
   if (error) throw error;
 
-  ["opTitle", "opCompany", "opValue", "opNotes"]
-    .forEach(id => $(id).value = "");
+  ["opTitle","opCompany","opValue","opNotes"].forEach(id => $(id).value = "");
 
   note("Opportunity saved successfully.", "ok");
   await loadOpportunities();
@@ -694,8 +509,7 @@ function openEmailDraft() {
   const subject = $("mailSubject").value;
   const body = $("mailBody").value;
 
-  const url =
-    "mailto:" + encodeURIComponent(recipient) +
+  const url = "mailto:" + encodeURIComponent(recipient) +
     "?subject=" + encodeURIComponent(subject) +
     "&body=" + encodeURIComponent(body);
 
@@ -728,7 +542,7 @@ async function copyMessage() {
   }
 }
 
-/* Connect all buttons immediately */
+/* Connect buttons */
 $("createAccount").addEventListener("click", () =>
   runButton("createAccount", signup)
 );
@@ -761,23 +575,17 @@ document.addEventListener("click", event => {
   const opportunityButton = event.target.closest("[data-op]");
 
   if (companyButton) {
-    runButton("reload", () =>
-      deleteCompany(companyButton.dataset.company)
-    );
+    runButton("reload", () => deleteCompany(companyButton.dataset.company));
   }
 
   if (opportunityButton) {
-    runButton("reload", () =>
-      deleteOpportunity(opportunityButton.dataset.op)
-    );
+    runButton("reload", () => deleteOpportunity(opportunityButton.dataset.op));
   }
 });
 
 /* Start the application */
 async function startApp() {
   try {
-    getDatabase();
-
     const client = getDatabase();
 
     client.auth.onAuthStateChange(() => {
