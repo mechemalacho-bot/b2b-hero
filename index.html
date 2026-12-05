@@ -4,586 +4,625 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B2B HERO | Elite B2B Marketing Freelancers</title>
+<meta name="theme-color" content="#101827">
+<title>B2B HERO | Business Growth & Outreach</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#fff;scroll-behavior:smooth}
+:root{--navy:#101827;--navy2:#182438;--gold:#c9a96e;--cream:#f7f5f0;--white:#fff;--muted:#778195;--line:#e7e9ed;--green:#16865b;--red:#c44949}
 *{box-sizing:border-box}
-body{margin:0}
-a{text-decoration:none;color:inherit}
-button{cursor:pointer;border:0}
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:24px;font-weight:900;letter-spacing:-1px;color:#14213d}
-.logo span{color:#3765e8}
-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-nav a{font-size:13px;font-weight:700;color:#414b60}
-.btn{display:inline-block;background:#315fe8;color:white;padding:14px 22px;border-radius:5px;font-weight:700;font-size:13px}
-.btn:hover{background:#214bc5}
-.btn-light{background:#fff;color:#24345a;border:1px solid #dce2ef}
-.hero{background:#101d39;color:white;padding:95px 8%;text-align:center}
-.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.12;max-width:900px;margin:0 auto 22px;font-weight:900}
-.hero p{font-size:18px;line-height:1.7;color:#d6deef;max-width:690px;margin:0 auto 30px}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.trust{display:flex;justify-content:center;gap:55px;flex-wrap:wrap;padding:25px 15px;background:#f5f7fb}
-.trust strong{font-size:12px;letter-spacing:1px;color:#293858}
-section.content-section{padding:75px 7%;max-width:1250px;margin:auto}
-.eyebrow{color:#3765e8;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.section-title{text-align:center;font-size:clamp(27px,4vw,40px);margin:10px 0 15px;color:#15213b}
-.section-intro{text-align:center;max-width:720px;margin:0 auto 40px;color:#667187;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{padding:25px;border:1px solid #e6eaf1;border-radius:9px;background:#fff}
-.card h3{font-size:18px;color:#1b2945;margin-top:0}
-.card p{font-size:14px;line-height:1.8;color:#657087}
-.number{font-size:27px;font-weight:900;color:#3765e8;margin-bottom:14px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.split h2{font-size:clamp(28px,4vw,42px);line-height:1.2;color:#15213b}
-.split p{color:#657087;line-height:1.9;font-size:15px}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.role{padding:24px;background:#f6f8fc;border-radius:8px}
-.role h3{font-size:16px;color:#1c2b49}
-.role p{font-size:13px;line-height:1.8;color:#68748a}
-.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.post{border:1px solid #e7eaf0;border-radius:8px;padding:22px}
-.post h3{font-size:17px;line-height:1.5}
-.cta{background:#172746;color:white;text-align:center;padding:65px 20px}
-.cta h2{font-size:32px}
-.cta p{color:#d3dced;line-height:1.7}
-footer{background:#101b32;color:white;padding:45px 7%}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
-footer p,footer a{font-size:13px;color:#c4cee0;line-height:1.9}
-footer h3{font-size:14px;letter-spacing:1px}
-.form-section{background:#f4f6fb;padding:70px 15px}
-.form-card{max-width:760px;margin:auto;background:white;border:1px solid #e2e7f0;border-radius:12px;padding:30px;box-shadow:0 10px 35px #14213d0d}
-.form-card h2{font-size:29px;color:#172746;margin:0 0 8px}
-.form-card>p{color:#69758a;line-height:1.6}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{margin:10px 0}
-.field.full{grid-column:1/-1}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#293650}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d8deea;border-radius:6px;background:white;font:inherit;font-size:14px;color:#18243b}
-input:focus,select:focus{outline:2px solid #b9caff;border-color:#3765e8}
-.question{border-top:1px solid #edf0f5;padding-top:17px;margin-top:15px}
-.question label{font-size:14px}
-.form-submit{width:100%;margin-top:20px;padding:15px;background:#315fe8;color:white;border-radius:6px;font-weight:800;font-size:15px}
-.form-note{font-size:12px;color:#7a8497;margin-top:12px;line-height:1.6}
-.workspace{background:#f4f6fa;padding:45px 15px}
-.workspace-wrap{max-width:1050px;margin:auto}
-.panel{background:white;border:1px solid #e3e8f0;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #17243a08}
-.panel h2{font-size:19px;margin:0 0 12px}
-.panel p{color:#637087;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.workspace button{border-radius:7px;padding:11px 15px;background:#2457d6;color:white;font-weight:700}
-.workspace button.alt{background:#edf1fa;color:#23324e}
-.workspace button.del{background:#fff0f0;color:#a12b2b}
-.notice{padding:11px 13px;border-radius:8px;background:#eef4ff;color:#23417a;margin:12px 0}
-.notice.error{background:#fff0f0;color:#a12b2b}
-.notice.ok{background:#eaf8ef;color:#176337}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--cream);color:#182235}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
 .hidden{display:none!important}
-.muted{font-size:12px;color:#69758a}
+.topbar{height:72px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}.logo span{color:var(--gold)}
+.navlinks{display:flex;align-items:center;gap:25px;font-size:13px}.navlinks a{text-decoration:none;color:#e5e8ee}
+.navbtn,.primary{background:var(--gold);color:#172033;border:0;border-radius:5px;padding:12px 18px;font-weight:800}
+.secondary{background:white;border:1px solid var(--line);color:#253149;border-radius:5px;padding:10px 14px;font-weight:700}
+.hero{background:linear-gradient(120deg,#101827,#1d2d43);color:white;padding:95px 8% 90px}
+.hero-inner{max-width:1120px;margin:auto}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.06;max-width:850px;margin:22px 0}
+.hero p{color:#cbd2dd;font-size:18px;line-height:1.8;max-width:680px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-actions a{text-decoration:none}.outline{border:1px solid #718096;color:white;background:transparent;border-radius:5px;padding:12px 18px;font-weight:700}
+.trust{display:flex;gap:35px;flex-wrap:wrap;margin-top:55px;color:#d9deea;font-size:12px;font-weight:800;letter-spacing:1px}
+.section{padding:75px 7%;max-width:1250px;margin:auto}
+.section h2{font-size:32px;margin:0 0 12px}.sub{color:var(--muted);line-height:1.7;max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px}
+.card{background:white;border:1px solid var(--line);border-radius:9px;padding:25px}
+.card h3{margin:0 0 12px}.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.role{background:white;border:1px solid var(--line);padding:13px 17px;border-radius:6px;font-size:13px;font-weight:700}
+.cta{background:#eae5dc;padding:65px 7%;text-align:center}.cta p{color:#647084;line-height:1.7}
+.formwrap{max-width:720px;margin:25px auto 0;background:white;padding:28px;border-radius:10px;text-align:left}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:800;color:#536075}
+.field input,.field select,.field textarea,.control{width:100%;padding:12px;border:1px solid #dce1e8;border-radius:5px;background:white;color:#182235;min-width:0}
+.field textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}
+footer{background:var(--navy);color:#d1d7e1;padding:38px 7%;font-size:13px;line-height:1.9}
+footer a{color:var(--gold)}
+/* Admin */
+.admin-shell{min-height:100vh;background:#f3f5f8}
+.admin-head{background:var(--navy);color:white;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.admin-head small{color:#b8c2d2}
+.admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}
+.sidebar{background:#172337;padding:25px 15px;color:#dce3ee}
+.side-label{font-size:10px;color:#8d9bb0;letter-spacing:2px;margin:12px 10px}
+.side-btn{width:100%;text-align:left;padding:13px 12px;margin:3px 0;border:0;border-radius:5px;background:transparent;color:#dce3ee;font-weight:700}
+.side-btn.active,.side-btn:hover{background:#2b3b53;color:var(--gold)}
+.admin-main{padding:28px;min-width:0;max-width:1500px;width:100%;margin:auto}
+.admin-title{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.admin-title h1{margin:0;font-size:25px}.admin-title p{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat{background:white;border:1px solid var(--line);border-radius:8px;padding:18px}
+.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px}
+.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px}
+.panel h3{margin:0 0 16px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.toolbar input,.toolbar select{padding:10px;border:1px solid var(--line);border-radius:5px;background:white;min-width:130px;flex:1}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
-td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #e6eaf1;vertical-align:top}
-th{font-size:11px;color:#69758a;text-transform:uppercase}
-.workspace-footer{text-align:center;color:#6c778b;font-size:12px;padding:20px}
-@media(max-width:760px){
- header{padding:14px 5%;align-items:flex-start}
- nav{gap:10px}
- nav a{font-size:11px}
- .cards,.roles,.posts{grid-template-columns:1fr}
- .split{grid-template-columns:1fr}
- .footer-grid{grid-template-columns:1fr}
- .hero{padding:70px 6%}
- section.content-section{padding:55px 6%}
-}
-@media(max-width:520px){
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .form-card{padding:20px}
- .trust{gap:18px}
-}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:680px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #edf0f3;vertical-align:top}
+th{color:#69758a;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td button{margin:2px}
+.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#eef2f7;font-size:11px;font-weight:700}
+.tag.green{background:#e3f4ec;color:#13744c}
+.tag.gold{background:#f7f0e3;color:#8a672b}
+.muted{color:var(--muted);font-size:13px}
+.notice{padding:12px 14px;border-radius:5px;background:#eef4fb;color:#315474;font-size:13px;margin:12px 0}
+.error{background:#fff0f0;color:#9d3030}
+.success{background:#eaf7ef;color:#176c43}
+.authbox{max-width:440px;margin:55px auto;background:white;border:1px solid var(--line);padding:28px;border-radius:10px}
+.authbox h2{margin-top:0}.authbox .primary{width:100%}
+.auth-switch{text-align:center;font-size:13px;margin-top:15px}
+.smallbtn{font-size:11px;padding:7px 9px}
+.danger{color:var(--red);border-color:#f0d5d5}
+@media(max-width:800px){.navlinks{gap:12px}.navlinks a:not(.navbtn){display:none}.admin-layout{grid-template-columns:1fr}.sidebar{display:flex;gap:5px;overflow-x:auto;padding:8px}.side-label{display:none}.side-btn{white-space:nowrap;width:auto}.admin-main{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.topbar{padding:0 4%;height:62px}.logo{font-size:17px}.hero{padding:65px 7%}.hero p{font-size:16px}.section{padding:52px 6%}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.formwrap{padding:18px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.admin-title h1{font-size:21px}}
 </style>
 </head>
 <body>
 
-<header>
- <a href="#" class="logo">B2B <span>HERO</span></a>
- <nav>
-  <a href="#how">HOW IT WORKS</a>
-  <a href="#roles">MARKETING ROLES</a>
-  <a href="#posts">BLOG</a>
-  <a href="#client-form" class="btn">HIRE A MARKETER</a>
- </nav>
+<header class="topbar">
+  <a href="#" class="logo" style="text-decoration:none">B2B <span>HERO</span></a>
+  <nav class="navlinks">
+    <a href="#how">How it works</a>
+    <a href="#roles">Specialists</a>
+    <a href="#contact">Contact</a>
+    <a href="#admin" class="navbtn">Admin Login</a>
+  </nav>
 </header>
 
-<section class="hero">
- <h1>HIRE ELITE LEVEL B2B MARKETING FREELANCERS</h1>
- <p>We help B2B start-up companies find highly specialised elite freelance marketers to help them grow.</p>
- <div class="hero-actions">
-  <a class="btn" href="#client-form">Hire B2B Marketer</a>
-  <a class="btn btn-light" href="mailto:Mechemalacho@gmail.com?subject=Freelancer%20Application">Apply As A Freelancer</a>
- </div>
-</section>
-
-<div class="trust">
- <strong>TOP 5% OF MARKETERS</strong>
- <strong>HIRE WITHIN 72 HOURS</strong>
- <strong>NO HEADACHE</strong>
-</div>
-
-<section class="content-section" id="how">
- <div style="text-align:center">
-  <div class="eyebrow">OUR PROCESS</div>
-  <h2 class="section-title">HOW IT WORKS</h2>
-  <p class="section-intro">A simple process to connect your business with specialised B2B marketing talent.</p>
- </div>
- <div class="cards">
-  <div class="card">
-   <div class="number">01</div>
-   <h3>Schedule A Call With Our Growth Manager</h3>
-   <p>Have a free growth consultation with one of our growth specialists.</p>
-  </div>
-  <div class="card">
-   <div class="number">02</div>
-   <h3>Speak To Your Marketer</h3>
-   <p>Get matched you with a top tier specialist within 72 hours. You both have a chat to see if you are compatible.</p>
-  </div>
-  <div class="card">
-   <div class="number">03</div>
-   <h3>We Are With You Along The Path To GROWTH</h3>
-   <p>Your growth manager will be checking in on both of you each week to make sure things are moving successfully.</p>
-  </div>
- </div>
-</section>
-
-<section class="content-section">
- <div class="split">
-  <div>
-   <div class="eyebrow">A BETTER WAY TO GROW</div>
-   <h2>STOP HIRING AGENCIES<br>Hire elite-level freelancers instead</h2>
-  </div>
-  <div>
-   <p>If you are looking for marketing help for your software or start-up company, we will match you with the best freelancers in the industry. In fact, we only work with the top 5% of B2B software and start-up focused freelancers in their individual specialities and we match you with them for no upfront fee.</p>
-   <a href="#client-form" class="btn">Find Your B2B Marketer</a>
-  </div>
- </div>
-</section>
-
-<section class="content-section" id="roles">
- <div style="text-align:center">
-  <div class="eyebrow">OUR SPECIALITIES</div>
-  <h2 class="section-title">MARKETING ROLES</h2>
-  <p class="section-intro">Find the specialist your business needs to reach its next stage of growth.</p>
- </div>
- <div class="roles">
-  <div class="role">
-   <h3>PAID SOCIAL</h3>
-   <p>Paid social marketers are the vehicles of growth for many B2B companies. We have specilists in Linkedin, Facebook, Instagram, Tick tock and Youtube advertising.</p>
-  </div>
-  <div class="role">
-   <h3>PAID SEARCH</h3>
-   <p>Paid search is a the core of most B2B marketing startegies especilly for the highest intent customers who are ready to buy now.</p>
-  </div>
-  <div class="role">
-   <h3>SEO</h3>
-   <p>In the long term SEO and SEO content strategy will get you high intent traffic to your website.</p>
-  </div>
-  <div class="role">
-   <h3>SOCIAL MEDIA MANAGER</h3>
-   <p>Social media manager manager organic staretgy on platforms such as Linkedin, Instagram, Facebook and Twitter.</p>
-  </div>
-  <div class="role">
-   <h3>OUTBOUND</h3>
-   <p>An outbound specilist knows how to leverage outbound marketing from cold email to Linkedin messaging, this is a startegy many B2B companies utilise for growth.</p>
-  </div>
-  <div class="role">
-   <h3>B2B WEBSITE SPECIALIST</h3>
-   <p>A high converting landing page or website is the backbone of any B2B company. This is a key specilist you need if you are building out a website or landing pages.</p>
-  </div>
- </div>
-</section>
-
-<section class="content-section" id="posts">
- <div style="text-align:center">
-  <div class="eyebrow">LATEST INSIGHTS</div>
-  <h2 class="section-title">RECENT POSTS</h2>
- </div>
- <div class="posts">
-  <div class="post"><h3>Which to Choose for Cold Emailing: GMass or Mailshake?</h3></div>
-  <div class="post"><h3>Choosing the Best Cold Email Software: Yesware or Instantly?</h3></div>
-  <div class="post"><h3>Snovio vs. GMass: Deciding on the Best Cold Email Software</h3></div>
- </div>
-</section>
-
-<section class="cta">
- <h2>Ready to find your B2B marketer?</h2>
- <p>Tell us about your business and the specialist you need.</p>
- <a href="#client-form" class="btn">Find Your B2B Marketer</a>
-</section>
-
-<section class="form-section" id="client-form">
- <div class="form-card">
-  <h2>This should take just 1 minute...(Client Form)</h2>
-  <p>Tell us a little about your company and the marketing support you are looking for.</p>
-
-  <form id="clientForm">
-   <div class="form-grid">
-    <div class="field">
-     <label for="firstName">First Name *</label>
-     <input id="firstName" name="firstName" required>
+<main id="publicSite">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">B2B GROWTH PARTNER</div>
+      <h1>Hire elite-level B2B marketing freelancers.</h1>
+      <p>We help B2B start-up companies find highly specialised freelance marketers to help them grow. Get connected with the right expertise for your next stage of business.</p>
+      <div class="hero-actions">
+        <a class="navbtn" href="#contact">Hire a B2B Marketer</a>
+        <a class="outline" href="mailto:mechemalacho@gmail.com?subject=Freelancer%20Application">Apply as a Freelancer</a>
+      </div>
+      <div class="trust">
+        <span>TOP 5% OF MARKETERS</span>
+        <span>HIRE WITHIN 72 HOURS</span>
+        <span>NO HEADACHE</span>
+      </div>
     </div>
-    <div class="field">
-     <label for="lastName">Last Name *</label>
-     <input id="lastName" name="lastName" required>
+  </section>
+
+  <section class="section" id="how">
+    <h2>A smarter way to grow</h2>
+    <p class="sub">A straightforward process that connects ambitious B2B companies with specialised marketing talent.</p>
+    <div class="cards">
+      <article class="card"><h3>01. Understand your goals</h3><p>Tell us about your company, growth priorities and the marketing support you need.</p></article>
+      <article class="card"><h3>02. Meet your specialist</h3><p>We work to identify a suitable marketing specialist for your business requirements.</p></article>
+      <article class="card"><h3>03. Start growing</h3><p>Work with your chosen specialist and keep your marketing activity focused on results.</p></article>
     </div>
-    <div class="field">
-     <label for="clientEmail">Email *</label>
-     <input id="clientEmail" name="email" type="email" required>
+  </section>
+
+  <section class="section" id="roles">
+    <h2>Specialist marketing roles</h2>
+    <p class="sub">Access support across the key channels that help B2B businesses attract and convert customers.</p>
+    <div class="roles">
+      <span class="role">Paid Social</span><span class="role">Paid Search</span>
+      <span class="role">SEO</span><span class="role">Social Media Manager</span>
+      <span class="role">Outbound Marketing</span><span class="role">B2B Website Specialist</span>
+      <span class="role">Growth Marketing</span><span class="role">Content Marketing</span>
     </div>
-    <div class="field">
-     <label for="clientWebsite">Website</label>
-     <input id="clientWebsite" name="website" type="url" placeholder="https://">
-    </div>
-    <div class="field full">
-     <label for="mobile">Mobile Number *</label>
-     <input id="mobile" name="mobile" type="tel" required>
-    </div>
-   </div>
+  </section>
 
-   <div class="question">
-    <label for="companySize">1. How Big Is Your Company? *</label>
-    <select id="companySize" required>
-     <option value="">Select an answer</option>
-     <option>Just Me</option>
-     <option>2-10 People</option>
-     <option>10-50 People</option>
-     <option>50+ People</option>
-    </select>
-   </div>
-
-   <div class="question">
-    <label for="industry">2. What Industry Is Your Business In? *</label>
-    <select id="industry" required>
-     <option value="">Select an answer</option>
-     <option>B2B SaaS</option>
-     <option>Services</option>
-     <option>Consulting</option>
-     <option>Other</option>
-    </select>
-   </div>
-
-   <div class="question">
-    <label for="marketer">3. What Kind Of Marketer Are You Looking For? *</label>
-    <select id="marketer" required>
-     <option value="">Select an answer</option>
-     <option>Paid Social Specialist</option>
-     <option>Paid Search Specialist</option>
-     <option>SEO</option>
-     <option>Outbound (Cold Email or Linkedin)</option>
-     <option>Linkedin Ads Specialist</option>
-     <option>Conversion Rate Optimisation Specialist</option>
-     <option>Growth Manager</option>
-     <option>CMO</option>
-     <option>Other</option>
-    </select>
-   </div>
-
-   <div class="question">
-    <label for="budget">4. Is your budget for a freelancer greater than $1,000 a month? *</label>
-    <select id="budget" required>
-     <option value="">Select an answer</option>
-     <option>Yes</option>
-     <option>No</option>
-    </select>
-   </div>
-
-   <div class="question">
-    <label for="region">5. Which Region Are You In? *</label>
-    <select id="region" required>
-     <option value="">Select an answer</option>
-     <option>North America</option>
-     <option>Europe</option>
-     <option>UK</option>
-     <option>Middle East</option>
-     <option>Africa</option>
-     <option>Asia</option>
-     <option>Americas</option>
-    </select>
-   </div>
-
-   <button type="submit" class="form-submit">Submit Client Form</button>
-   <p class="form-note">Your answers will be placed into an email addressed to our team. Please review and send the email to complete your enquiry.</p>
-   <div id="clientFormStatus" class="form-note" aria-live="polite"></div>
-  </form>
- </div>
-</section>
+  <section class="cta" id="contact">
+    <h2>Tell us what your business needs.</h2>
+    <p>Complete this short enquiry form and our team can follow up with you.</p>
+    <form class="formwrap" id="clientForm">
+      <div class="formgrid">
+        <div class="field"><label>First name *</label><input name="firstName" required></div>
+        <div class="field"><label>Last name *</label><input name="lastName" required></div>
+        <div class="field"><label>Email *</label><input type="email" name="email" required></div>
+        <div class="field"><label>Website</label><input name="website" placeholder="https://"></div>
+        <div class="field"><label>Mobile number</label><input name="mobile"></div>
+        <div class="field"><label>Company size</label><select name="size"><option value="">Select</option><option>Just Me</option><option>2-10 People</option><option>10-50 People</option><option>50+ People</option></select></div>
+        <div class="field"><label>Industry</label><select name="industry"><option value="">Select</option><option>B2B SaaS</option><option>Services</option><option>Consulting</option><option>Technology</option><option>Finance</option><option>Other</option></select></div>
+        <div class="field"><label>Marketing support needed</label><select name="marketing"><option value="">Select</option><option>Paid Social</option><option>Paid Search</option><option>SEO</option><option>Social Media</option><option>Outbound</option><option>B2B Website</option><option>Multiple services</option></select></div>
+        <div class="field"><label>Monthly budget</label><select name="budget"><option value="">Select</option><option>Below $1,000</option><option>$1,000-$3,000</option><option>$3,000-$5,000</option><option>$5,000+</option></select></div>
+        <div class="field"><label>Preferred region</label><select name="region"><option value="">Select</option><option>North America</option><option>Europe</option><option>United Kingdom</option><option>Middle East</option><option>Africa</option><option>Asia</option><option>Other</option></select></div>
+        <div class="field full"><label>Tell us about your requirements</label><textarea name="requirements" placeholder="What would you like help with?"></textarea></div>
+      </div>
+      <button class="primary" type="submit">Submit enquiry</button>
+      <p class="muted">Your email application will open so you can review and send your enquiry.</p>
+      <div id="clientFeedback" class="notice hidden"></div>
+    </form>
+  </section>
+</main>
 
 <footer>
- <div class="footer-grid">
-  <div>
-   <div class="logo" style="color:white">B2B <span>HERO</span></div>
-   <p>Helping B2B Start-Up Companies Find Highly Specialised Elite Freelance Marketers To Help Them Grow.</p>
-  </div>
-  <div>
-   <h3>EXPLORE</h3>
-   <p><a href="#posts">YouTube</a><br><a href="#posts">Blog</a><br><a href="#posts">Newsletter</a><br><a href="#roles">LinkedIn Agency</a></p>
-  </div>
-  <div>
-   <h3>CONTACT</h3>
-   <p><a href="mailto:Mechemalacho@gmail.com">Mechemalacho@gmail.com</a></p>
-   <p>WEBITE DESIGN BY SENNA STUDIO</p>
-  </div>
- </div>
+  <strong>B2B HERO</strong><br>
+  Helping B2B start-up companies find highly specialised freelance marketers to help them grow.<br>
+  Headquarters: Sophienstraße 40, 38118 Braunschweig, Germany<br>
+  Email: <a href="mailto:mechemalacho@gmail.com">mechemalacho@gmail.com</a><br>
+  Phone: +49 5331 8327360<br>
+  <span style="color:#9ba7b9">WEBSITE DESIGN BY SENNA STUDIO</span>
 </footer>
 
-<section class="workspace">
- <div class="workspace-wrap">
-  <div class="panel">
-   <h2>Private Business Outreach Workspace</h2>
-   <p>Sign in to manage company relationships, track opportunities and prepare professional outreach.</p>
-   <div id="notice" class="notice">Create an account or sign in to continue.</div>
-   <div id="authArea">
-    <div class="grid">
-     <div><label>Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
-     <div><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
-    </div>
-    <div class="actions">
-     <button id="createAccount">Create account</button>
-     <button id="signIn" class="alt">Sign in</button>
-    </div>
-    <p class="muted">If email confirmation is required, check your inbox, confirm your address, then return here and sign in.</p>
-   </div>
-   <div id="sessionArea" class="hidden actions">
-    <button id="reload" class="alt">Refresh records</button>
-    <button id="signOut" class="alt">Sign out</button>
-   </div>
-   <div id="userLabel" class="muted"></div>
+<section id="admin" class="admin-shell hidden">
+  <div class="admin-head">
+    <div><div class="logo">B2B <span>HERO</span> ADMIN</div><small>Private business outreach workspace</small></div>
+    <div><span id="userLabel" class="muted" style="color:#dce3ee"></span> <button class="secondary smallbtn" id="signOutBtn">Sign out</button></div>
   </div>
 
-  <div id="appArea" class="hidden">
-   <div class="panel">
-    <h2>Add a company</h2>
-    <div class="grid">
-     <div><label>Company name *</label><input id="coName"></div>
-     <div><label>Contact person</label><input id="coContact"></div>
-     <div><label>Contact email</label><input id="coEmail" type="email"></div>
-     <div><label>Country</label><input id="coCountry"></div>
-     <div><label>Industry</label><input id="coIndustry"></div>
-     <div><label>Website</label><input id="coWebsite" placeholder="https://"></div>
-     <div><label>Stage</label><select id="coStage"><option>New</option><option>Contacted</option><option>In discussion</option><option>Negotiation</option><option>Partner</option><option>Closed</option></select></div>
+  <div id="authArea">
+    <div class="authbox">
+      <h2 id="authHeading">Admin sign in</h2>
+      <p class="muted">Sign in to manage your company contacts and opportunities.</p>
+      <div id="authMessage" class="notice hidden"></div>
+      <form id="authForm">
+        <div class="field"><label>Email address</label><input type="email" id="authEmail" required autocomplete="email"></div>
+        <div class="field"><label>Password</label><input type="password" id="authPassword" required autocomplete="current-password" minlength="6"></div>
+        <button class="primary" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <div class="auth-switch"><span id="authSwitchText">New to B2B HERO?</span> <a href="#" id="authSwitch">Create account</a></div>
+      <p class="muted" style="font-size:11px">Only sign up if you are setting up your own workspace. Keep your login credentials private.</p>
     </div>
-    <label>Notes</label><textarea id="coNotes"></textarea>
-    <div class="actions"><button id="saveCompany">Save company</button></div>
-   </div>
-
-   <div class="panel">
-    <h2>Companies</h2>
-    <div id="companyRows" class="muted">No records loaded.</div>
-   </div>
-
-   <div class="panel">
-    <h2>Add an opportunity</h2>
-    <div class="grid">
-     <div><label>Title *</label><input id="opTitle"></div>
-     <div><label>Type</label><select id="opType"><option>Partnership</option><option>Investment / funding</option><option>Supplier</option><option>Buyer / sales</option><option>Charity / sponsorship</option><option>Other</option></select></div>
-     <div><label>Company</label><input id="opCompany"></div>
-     <div><label>Estimated value</label><input id="opValue"></div>
-     <div><label>Status</label><select id="opStatus"><option>Researching</option><option>Contacted</option><option>In discussion</option><option>Negotiation</option><option>Won</option><option>Lost</option></select></div>
-    </div>
-    <label>Notes</label><textarea id="opNotes"></textarea>
-    <div class="actions"><button id="saveOpportunity">Save opportunity</button></div>
-   </div>
-
-   <div class="panel">
-    <h2>Opportunities</h2>
-    <div id="opportunityRows" class="muted">No records loaded.</div>
-   </div>
-
-   <div class="panel">
-    <h2>Outreach message draft</h2>
-    <p>Prepare a message and open it in your email app. It is not sent automatically.</p>
-    <div class="grid">
-     <div><label>Recipient email</label><input id="recipient" type="email"></div>
-     <div><label>Subject</label><input id="mailSubject" value="Potential business collaboration"></div>
-    </div>
-    <label>Message</label>
-    <textarea id="mailBody" style="min-height:150px">Hello,
-
-I am reaching out to explore a possible business conversation or collaboration with your organisation.
-
-If this is relevant, please direct me to the appropriate person.
-
-Kind regards</textarea>
-    <div class="actions">
-     <button id="emailDraft">Open email draft</button>
-     <button id="copyDraft" class="alt">Copy message</button>
-    </div>
-   </div>
   </div>
- </div>
+
+  <div id="dashboardArea" class="hidden">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <button class="side-btn active" data-page="overview">Overview</button>
+        <button class="side-btn" data-page="companies">Companies</button>
+        <button class="side-btn" data-page="opportunities">Opportunities</button>
+        <button class="side-btn" data-page="messages">Message centre</button>
+      </aside>
+      <div class="admin-main">
+        <div id="appMessage" class="notice hidden"></div>
+
+        <section class="admin-page" id="page-overview">
+          <div class="admin-title"><div><h1>Dashboard overview</h1><p>Your business outreach at a glance.</p></div><button class="primary" onclick="showPage('companies')">Manage companies</button></div>
+          <div class="stats">
+            <div class="stat"><span>Total companies</span><strong id="statCompanies">0</strong></div>
+            <div class="stat"><span>Opportunities</span><strong id="statOpportunities">0</strong></div>
+            <div class="stat"><span>New prospects</span><strong id="statNew">0</strong></div>
+            <div class="stat"><span>Active opportunities</span><strong id="statActive">0</strong></div>
+          </div>
+          <div class="panel"><h3>Getting started</h3>
+            <p class="muted">1. Add companies individually or import a CSV file of business contacts.</p>
+            <p class="muted">2. Organise companies by country, industry and outreach stage.</p>
+            <p class="muted">3. Add opportunities and prepare individual messages for review.</p>
+            <p class="muted">4. Respect privacy rules, business contact preferences and opt-out requests.</p>
+          </div>
+          <div class="panel"><h3>Recent companies</h3><div id="recentCompanies" class="muted">No companies added yet.</div></div>
+        </section>
+
+        <section class="admin-page hidden" id="page-companies">
+          <div class="admin-title"><div><h1>Company directory</h1><p>Manage your European, US and other business prospects.</p></div><button class="primary" onclick="document.getElementById('companyFormPanel').scrollIntoView({behavior:'smooth'})">+ Add company</button></div>
+          <div class="panel" id="companyFormPanel">
+            <h3>Add a company</h3>
+            <form id="companyForm">
+              <div class="formgrid">
+                <div class="field"><label>Company name *</label><input name="company" required></div>
+                <div class="field"><label>Contact person</label><input name="contact"></div>
+                <div class="field"><label>Business email</label><input type="email" name="email"></div>
+                <div class="field"><label>Country</label><input name="country" placeholder="e.g. Germany, United States"></div>
+                <div class="field"><label>Industry</label><input name="industry" placeholder="e.g. Software, Finance"></div>
+                <div class="field"><label>Website</label><input name="website" placeholder="https://"></div>
+                <div class="field"><label>Outreach stage</label><select name="stage"><option>New</option><option>Researching</option><option>Contacted</option><option>Replied</option><option>Meeting</option><option>Qualified</option><option>Not interested</option><option>Do not contact</option></select></div>
+                <div class="field full"><label>Notes</label><textarea name="notes"></textarea></div>
+              </div>
+              <button class="primary" type="submit">Save company</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Import and export</h3>
+            <p class="muted">Import a CSV with columns such as company, contact, email, country, industry, website, stage and notes. The company column is required.</p>
+            <div class="toolbar">
+              <input type="file" id="csvFile" accept=".csv,text/csv">
+              <button class="secondary" id="importBtn">Import CSV</button>
+              <button class="secondary" id="exportBtn">Export companies</button>
+              <button class="secondary" id="templateBtn">Download CSV template</button>
+            </div>
+            <div class="muted" id="importFeedback"></div>
+          </div>
+          <div class="panel">
+            <h3>All companies</h3>
+            <div class="toolbar">
+              <input id="companySearch" placeholder="Search company, contact, email...">
+              <select id="countryFilter"><option value="">All countries</option></select>
+              <select id="industryFilter"><option value="">All industries</option></select>
+              <select id="stageFilter"><option value="">All stages</option><option>New</option><option>Researching</option><option>Contacted</option><option>Replied</option><option>Meeting</option><option>Qualified</option><option>Not interested</option><option>Do not contact</option></select>
+            </div>
+            <div class="tablewrap"><table><thead><tr><th>Company</th><th>Contact</th><th>Country</th><th>Industry</th><th>Stage</th><th>Actions</th></tr></thead><tbody id="companiesBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="admin-page hidden" id="page-opportunities">
+          <div class="admin-title"><div><h1>Opportunities</h1><p>Track potential business partnerships and transactions.</p></div></div>
+          <div class="panel">
+            <h3>Add an opportunity</h3>
+            <form id="opportunityForm">
+              <div class="formgrid">
+                <div class="field"><label>Opportunity title *</label><input name="title" required></div>
+                <div class="field"><label>Opportunity type</label><input name="type" placeholder="Partnership, investment, service..."></div>
+                <div class="field"><label>Related company</label><input name="company"></div>
+                <div class="field"><label>Estimated value</label><input name="value" placeholder="e.g. €5,000 or To be agreed"></div>
+                <div class="field"><label>Status</label><select name="status"><option>New</option><option>In discussion</option><option>Proposal sent</option><option>Negotiation</option><option>Won</option><option>Lost</option></select></div>
+                <div class="field full"><label>Notes</label><textarea name="notes"></textarea></div>
+              </div>
+              <button class="primary" type="submit">Save opportunity</button>
+            </form>
+          </div>
+          <div class="panel"><h3>Opportunity pipeline</h3><div class="tablewrap"><table><thead><tr><th>Title</th><th>Type</th><th>Company</th><th>Value</th><th>Status</th><th>Action</th></tr></thead><tbody id="opportunitiesBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="admin-page hidden" id="page-messages">
+          <div class="admin-title"><div><h1>Message centre</h1><p>Prepare relevant, personalised business outreach.</p></div></div>
+          <div class="panel">
+            <h3>Create a message</h3>
+            <div class="formgrid">
+              <div class="field"><label>Company / recipient name</label><input id="messageCompany" placeholder="Company name"></div>
+              <div class="field"><label>Recipient email</label><input id="messageEmail" type="email" placeholder="contact@company.com"></div>
+              <div class="field"><label>Your opportunity</label><input id="messageOpportunity" placeholder="Describe the opportunity"></div>
+              <div class="field"><label>Message purpose</label><select id="messagePurpose"><option>Business partnership</option><option>Marketing services</option><option>Investment opportunity</option><option>Supplier relationship</option><option>General introduction</option></select></div>
+              <div class="field full"><label>Email subject</label><input id="messageSubject" value="Business opportunity | B2B HERO"></div>
+              <div class="field full"><label>Message</label><textarea id="messageBody" style="min-height:190px">Hello,
+
+I hope you are doing well.
+
+I am reaching out from B2B HERO to explore a potential business conversation with your company.
+
+I would be pleased to share more information and learn whether this opportunity is relevant to your current priorities.
+
+Would you be open to a brief conversation?
+
+Kind regards,
+B2B HERO
+mechemalacho@gmail.com</textarea></div>
+            </div>
+            <div class="toolbar">
+              <button class="secondary" id="personaliseBtn">Personalise message</button>
+              <button class="secondary" id="copyMessageBtn">Copy message</button>
+              <button class="primary" id="openEmailBtn">Review in email app</button>
+            </div>
+            <div class="notice">Messages are not sent automatically. Review each recipient and message before sending. Do not contact businesses that have opted out.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 </section>
 
-<div class="workspace-footer">B2B HERO · Use contact details responsibly and respect opt-out requests.</div>
-
 <script>
-/* CLIENT FORM */
-document.getElementById("clientForm").addEventListener("submit",function(e){
- e.preventDefault();
- const fields={
-  "First Name":document.getElementById("firstName").value.trim(),
-  "Last Name":document.getElementById("lastName").value.trim(),
-  "Email":document.getElementById("clientEmail").value.trim(),
-  "Website":document.getElementById("clientWebsite").value.trim()||"Not provided",
-  "Mobile Number":document.getElementById("mobile").value.trim(),
-  "Company Size":document.getElementById("companySize").value,
-  "Industry":document.getElementById("industry").value,
-  "Marketer Required":document.getElementById("marketer").value,
-  "Monthly Budget Above $1,000":document.getElementById("budget").value,
-  "Region":document.getElementById("region").value
- };
- const body=Object.entries(fields).map(([k,v])=>k+": "+v).join("\n");
- const subject="New B2B HERO Client Enquiry";
- document.getElementById("clientFormStatus").textContent="Opening your email application. Please review and send your enquiry.";
- window.location.href="mailto:Mechemalacho@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+const SUPABASE_URL = "https://soitlfluspgwuiktmnac.supabase.co";
+const SUPABASE_KEY = "sb_publishable_GgUidxWmNuycUnzXjamc-A_o9lhMx8D";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let companies = [];
+let opportunities = [];
+let isSignup = false;
+
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const showNotice = (id, message, type="") => {
+  const el=$(id); el.textContent=message; el.className="notice"+(type?" "+type:""); el.classList.remove("hidden");
+};
+const hideNotice = id => $(id).classList.add("hidden");
+const formData = form => Object.fromEntries(new FormData(form).entries());
+
+function showAdmin(){
+  $("publicSite").classList.add("hidden");
+  $("admin").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function showPublic(){
+  $("admin").classList.add("hidden");
+  $("publicSite").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function showPage(name){
+  document.querySelectorAll(".admin-page").forEach(p=>p.classList.add("hidden"));
+  $("page-"+name).classList.remove("hidden");
+  document.querySelectorAll(".side-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+  if(name==="companies") renderCompanies();
+  if(name==="opportunities") renderOpportunities();
+}
+document.querySelectorAll(".side-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function setAuthMode(signup){
+  isSignup=signup;
+  $("authHeading").textContent=signup?"Create your admin account":"Admin sign in";
+  $("authSubmit").textContent=signup?"Create account":"Sign in";
+  $("authSwitchText").textContent=signup?"Already have an account?":"New to B2B HERO?";
+  $("authSwitch").textContent=signup?"Sign in":"Create account";
+  $("authPassword").autocomplete=signup?"new-password":"current-password";
+}
+$("authSwitch").addEventListener("click",e=>{e.preventDefault();setAuthMode(!isSignup);hideNotice("authMessage");});
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault(); hideNotice("authMessage");
+  const email=$("authEmail").value.trim(), password=$("authPassword").value;
+  $("authSubmit").disabled=true;
+  try{
+    const result=isSignup
+      ? await db.auth.signUp({email,password})
+      : await db.auth.signInWithPassword({email,password});
+    if(result.error) throw result.error;
+    if(isSignup && !result.data.session){
+      showNotice("authMessage","Account created. Check your email for a confirmation link, confirm it, then return here to sign in.","success");
+      setAuthMode(false);
+    } else if(result.data.session){
+      await enterWorkspace(result.data.session.user);
+    }
+  }catch(err){showNotice("authMessage",err.message||"Authentication failed.","error");}
+  finally{$("authSubmit").disabled=false;}
 });
 
-/* EXISTING SUPABASE WORKSPACE */
-const URL="https://soitlfluspgwuiktmnac.supabase.co";
-const KEY="sb_publishable_GgUidxWmNuycUnzXjamc-A_o9lhMx8D";
-const db=window.supabase.createClient(URL,KEY);
-const $=id=>document.getElementById(id);
-const note=(s,k="")=>{$("notice").textContent=s;$("notice").className="notice "+k};
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function enterWorkspace(user){
+  currentUser=user;
+  $("authArea").classList.add("hidden");
+  $("dashboardArea").classList.remove("hidden");
+  $("userLabel").textContent=user.email||"Signed in";
+  showNotice("appMessage","Signed in. Your private workspace is ready.","success");
+  await loadAll();
+}
+async function signOut(){
+  await db.auth.signOut();
+  currentUser=null; companies=[]; opportunities=[];
+  $("dashboardArea").classList.add("hidden");
+  $("authArea").classList.remove("hidden");
+  hideNotice("appMessage");
+  showAdmin();
+}
+$("signOutBtn").addEventListener("click",signOut);
 
-async function who(){
- const {data,error}=await db.auth.getUser();
- return error?null:data.user;
+async function loadAll(){
+  await Promise.all([loadCompanies(),loadOpportunities()]);
+  updateStats();
+  renderCompanies();
+  renderOpportunities();
+}
+async function loadCompanies(){
+  const {data,error}=await db.from("companies")
+    .select("id,company,contact,email,country,industry,website,stage,notes,created_at")
+    .order("created_at",{ascending:false});
+  if(error){showNotice("appMessage","Could not load companies: "+error.message,"error");return;}
+  companies=data||[];
+  populateFilters();
+  updateStats();
+}
+async function loadOpportunities(){
+  const {data,error}=await db.from("opportunities")
+    .select("id,title,type,company,value,status,notes,created_at")
+    .order("created_at",{ascending:false});
+  if(error){showNotice("appMessage","Could not load opportunities: "+error.message,"error");return;}
+  opportunities=data||[];
+  updateStats();
+}
+function updateStats(){
+  $("statCompanies").textContent=companies.length;
+  $("statOpportunities").textContent=opportunities.length;
+  $("statNew").textContent=companies.filter(c=>(c.stage||"New")==="New").length;
+  $("statActive").textContent=opportunities.filter(o=>!["Won","Lost"].includes(o.status)).length;
+  $("recentCompanies").innerHTML=companies.length
+    ? companies.slice(0,5).map(c=>`<div style="padding:10px 0;border-bottom:1px solid #edf0f3"><strong>${escapeHTML(c.company)}</strong> <span class="muted">— ${escapeHTML(c.country||"Country not set")}</span></div>`).join("")
+    : "No companies added yet.";
+}
+function populateFilters(){
+  const countries=[...new Set(companies.map(c=>c.country).filter(Boolean))].sort();
+  const industries=[...new Set(companies.map(c=>c.industry).filter(Boolean))].sort();
+  const setOptions=(id,items,label)=>{
+    const el=$(id), old=el.value;
+    el.innerHTML=`<option value="">${label}</option>`+items.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("");
+    el.value=old;
+  };
+  setOptions("countryFilter",countries,"All countries");
+  setOptions("industryFilter",industries,"All industries");
+}
+function renderCompanies(){
+  const q=$("companySearch").value.toLowerCase();
+  const country=$("countryFilter").value, industry=$("industryFilter").value, stage=$("stageFilter").value;
+  const filtered=companies.filter(c=>{
+    const text=[c.company,c.contact,c.email,c.country,c.industry].join(" ").toLowerCase();
+    return (!q||text.includes(q))&&(!country||c.country===country)&&(!industry||c.industry===industry)&&(!stage||c.stage===stage);
+  });
+  $("companiesBody").innerHTML=filtered.length?filtered.map(c=>`
+    <tr>
+      <td><strong>${escapeHTML(c.company)}</strong><br><span class="muted">${escapeHTML(c.email||"")}</span></td>
+      <td>${escapeHTML(c.contact||"—")}</td>
+      <td>${escapeHTML(c.country||"—")}</td>
+      <td>${escapeHTML(c.industry||"—")}</td>
+      <td><span class="tag ${c.stage==="Qualified"?"green":c.stage==="New"?"gold":""}">${escapeHTML(c.stage||"New")}</span></td>
+      <td>
+        <button class="secondary smallbtn" onclick="messageCompany('${encodeURIComponent(c.id)}')">Message</button>
+        <button class="secondary smallbtn danger" onclick="deleteCompany('${encodeURIComponent(c.id)}')">Delete</button>
+      </td>
+    </tr>`).join(""):`<tr><td colspan="6" class="muted">No matching companies found.</td></tr>`;
+}
+["companySearch","countryFilter","industryFilter","stageFilter"].forEach(id=>$(id).addEventListener("input",renderCompanies));
+
+$("companyForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!currentUser)return;
+  const d=formData(e.target);
+  const record={user_id:currentUser.id,company:d.company.trim(),contact:d.contact.trim(),email:d.email.trim(),country:d.country.trim(),industry:d.industry.trim(),website:d.website.trim(),stage:d.stage,notes:d.notes.trim()};
+  const {error}=await db.from("companies").insert(record);
+  if(error){showNotice("appMessage","Could not save company: "+error.message,"error");return;}
+  e.target.reset();
+  showNotice("appMessage","Company saved successfully.","success");
+  await loadCompanies();renderCompanies();
+});
+async function deleteCompany(id){
+  if(!confirm("Delete this company record?"))return;
+  const {error}=await db.from("companies").delete().eq("id",id);
+  if(error){showNotice("appMessage","Delete failed: "+error.message,"error");return;}
+  await loadCompanies();renderCompanies();
+  showNotice("appMessage","Company deleted.","success");
+}
+function messageCompany(encodedId){
+  const id=decodeURIComponent(encodedId), c=companies.find(x=>String(x.id)===id);
+  if(!c)return;
+  $("messageCompany").value=c.contact?`${c.contact} — ${c.company}`:c.company;
+  $("messageEmail").value=c.email||"";
+  $("messageOpportunity").value="";
+  showPage("messages");
+}
+function renderOpportunities(){
+  $("opportunitiesBody").innerHTML=opportunities.length?opportunities.map(o=>`
+    <tr><td><strong>${escapeHTML(o.title)}</strong></td><td>${escapeHTML(o.type||"—")}</td><td>${escapeHTML(o.company||"—")}</td><td>${escapeHTML(o.value||"—")}</td><td><span class="tag">${escapeHTML(o.status||"New")}</span></td><td><button class="secondary smallbtn danger" onclick="deleteOpportunity('${encodeURIComponent(o.id)}')">Delete</button></td></tr>`).join("")
+    :`<tr><td colspan="6" class="muted">No opportunities added yet.</td></tr>`;
+}
+$("opportunityForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!currentUser)return;
+  const d=formData(e.target);
+  const record={user_id:currentUser.id,title:d.title.trim(),type:d.type.trim(),company:d.company.trim(),value:d.value.trim(),status:d.status,notes:d.notes.trim()};
+  const {error}=await db.from("opportunities").insert(record);
+  if(error){showNotice("appMessage","Could not save opportunity: "+error.message,"error");return;}
+  e.target.reset();showNotice("appMessage","Opportunity saved successfully.","success");
+  await loadOpportunities();renderOpportunities();
+});
+async function deleteOpportunity(id){
+  if(!confirm("Delete this opportunity?"))return;
+  const {error}=await db.from("opportunities").delete().eq("id",decodeURIComponent(id));
+  if(error){showNotice("appMessage","Delete failed: "+error.message,"error");return;}
+  await loadOpportunities();renderOpportunities();
+  showNotice("appMessage","Opportunity deleted.","success");
 }
 
-async function session(){
- const u=await who();
- $("authArea").classList.toggle("hidden",!!u);
- $("sessionArea").classList.toggle("hidden",!u);
- $("appArea").classList.toggle("hidden",!u);
- $("userLabel").textContent=u?u.email:"";
- if(u){
-  note("Signed in. Your private workspace is ready.","ok");
-  await load();
- }else{
-  note("Create an account or sign in to access your workspace.");
- }
+/* CSV import/export */
+function parseCSV(text){
+  const rows=[];let row=[],cell="",quoted=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i],next=text[i+1];
+    if(ch==='"'&&quoted&&next==='"'){cell+='"';i++;}
+    else if(ch==='"'){quoted=!quoted;}
+    else if(ch===","&&!quoted){row.push(cell);cell="";}
+    else if((ch==="\n"||ch==="\r")&&!quoted){
+      if(ch==="\r"&&next==="\n")i++;
+      row.push(cell);if(row.some(v=>v.trim()))rows.push(row);
+      row=[];cell="";
+    }else cell+=ch;
+  }
+  row.push(cell);if(row.some(v=>v.trim()))rows.push(row);
+  if(!rows.length)return [];
+  const headers=rows.shift().map(h=>h.trim().toLowerCase().replace(/[\s-]+/g,"_"));
+  return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||"").trim()])));
 }
-
-async function signup(){
- let email=$("email").value.trim(),password=$("password").value;
- if(!email||password.length<8)return note("Enter a valid email and a password of at least 8 characters.","error");
- let {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
- if(error)return note(error.message,"error");
- if(data.session)await session();
- else note("Account created. Check your email for the confirmation link, then sign in here.","ok");
+$("importBtn").addEventListener("click",async()=>{
+  const file=$("csvFile").files[0];
+  if(!file){$("importFeedback").textContent="Choose a CSV file first.";return;}
+  try{
+    const rows=parseCSV(await file.text());
+    const valid=rows.filter(r=>r.company||r.company_name);
+    if(!valid.length){$("importFeedback").textContent="No company column found. Your CSV must contain a company column.";return;}
+    const records=valid.map(r=>({
+      user_id:currentUser.id,
+      company:r.company||r.company_name,
+      contact:r.contact||r.contact_person||"",
+      email:r.email||"",
+      country:r.country||"",
+      industry:r.industry||"",
+      website:r.website||"",
+      stage:r.stage||"New",
+      notes:r.notes||""
+    }));
+    const {error}=await db.from("companies").insert(records);
+    if(error)throw error;
+    $("importFeedback").textContent=`Imported ${records.length} company records successfully.`;
+    await loadCompanies();renderCompanies();
+  }catch(err){$("importFeedback").textContent="Import failed: "+err.message;}
+});
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
+function downloadCSV(filename,rows){
+  const csv=rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
 }
+$("exportBtn").addEventListener("click",()=>downloadCSV("b2b-hero-companies.csv",[
+  ["company","contact","email","country","industry","website","stage","notes"],
+  ...companies.map(c=>[c.company,c.contact,c.email,c.country,c.industry,c.website,c.stage,c.notes])
+]));
+$("templateBtn").addEventListener("click",()=>downloadCSV("b2b-hero-company-template.csv",[
+  ["company","contact","email","country","industry","website","stage","notes"],
+  ["Example Company","Jane Smith","jane@example.com","Germany","Technology","https://example.com","New","Public business contact"]
+]));
 
-async function signin(){
- let {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- if(error)return note(error.message,"error");
- await session();
-}
+/* Message preparation */
+$("personaliseBtn").addEventListener("click",()=>{
+  const name=$("messageCompany").value.trim()||"your company";
+  const opportunity=$("messageOpportunity").value.trim()||"a potential business opportunity";
+  $("messageBody").value=`Hello,
 
-async function companies(){
- let {data,error}=await db.from("companies").select("id,company,contact,email,country,stage").order("created_at",{ascending:false});
- if(error)return $("companyRows").textContent=error.message;
- if(!data.length)return $("companyRows").textContent="No companies saved yet.";
- $("companyRows").innerHTML='<div class="tablewrap"><table><tr><th>Company</th><th>Contact</th><th>Country</th><th>Stage</th><th></th></tr>'+data.map(r=>`<tr><td><b>${esc(r.company)}</b><br>${esc(r.email||"")}</td><td>${esc(r.contact||"—")}</td><td>${esc(r.country||"—")}</td><td>${esc(r.stage||"New")}</td><td><button class="del" data-company="${esc(r.id)}">Delete</button></td></tr>`).join("")+'</table></div>';
-}
+I hope you are doing well.
 
-async function opportunities(){
- let {data,error}=await db.from("opportunities").select("id,title,type,company,value,status").order("created_at",{ascending:false});
- if(error)return $("opportunityRows").textContent=error.message;
- if(!data.length)return $("opportunityRows").textContent="No opportunities saved yet.";
- $("opportunityRows").innerHTML='<div class="tablewrap"><table><tr><th>Opportunity</th><th>Company</th><th>Type</th><th>Status</th><th></th></tr>'+data.map(r=>`<tr><td><b>${esc(r.title)}</b><br>${esc(r.value||"")}</td><td>${esc(r.company||"—")}</td><td>${esc(r.type||"—")}</td><td>${esc(r.status||"Researching")}</td><td><button class="del" data-op="${esc(r.id)}">Delete</button></td></tr>`).join("")+'</table></div>';
-}
+I am reaching out from B2B HERO to explore ${opportunity} with ${name}.
 
-async function load(){
- await companies();
- await opportunities();
-}
+I would be pleased to share more information and learn whether this is relevant to your current business priorities.
 
-async function addCompany(){
- let u=await who(),company=$("coName").value.trim();
- if(!company)return note("Company name is required.","error");
- let row={
-  user_id:u.id,
-  company,
-  contact:$("coContact").value.trim(),
-  email:$("coEmail").value.trim(),
-  country:$("coCountry").value.trim(),
-  industry:$("coIndustry").value.trim(),
-  website:$("coWebsite").value.trim(),
-  stage:$("coStage").value,
-  notes:$("coNotes").value.trim()
- };
- let {error}=await db.from("companies").insert(row);
- if(error)return note(error.message,"error");
- ["coName","coContact","coEmail","coCountry","coIndustry","coWebsite","coNotes"].forEach(x=>$(x).value="");
- note("Company saved to cloud database.","ok");
- await companies();
-}
+Would you be open to a brief conversation?
 
-async function addOpportunity(){
- let u=await who(),title=$("opTitle").value.trim();
- if(!title)return note("Opportunity title is required.","error");
- let row={
-  user_id:u.id,
-  title,
-  type:$("opType").value,
-  company:$("opCompany").value.trim(),
-  value:$("opValue").value.trim(),
-  status:$("opStatus").value,
-  notes:$("opNotes").value.trim()
- };
- let {error}=await db.from("opportunities").insert(row);
- if(error)return note(error.message,"error");
- ["opTitle","opCompany","opValue","opNotes"].forEach(x=>$(x).value="");
- note("Opportunity saved to cloud database.","ok");
- await opportunities();
-}
-
-document.addEventListener("click",async e=>{
- let c=e.target.closest("[data-company]"),o=e.target.closest("[data-op]");
- if(c&&confirm("Delete this company?")){
-  let {error}=await db.from("companies").delete().eq("id",c.dataset.company);
-  if(error)note(error.message,"error");
-  else{note("Company deleted.","ok");await companies();}
- }
- if(o&&confirm("Delete this opportunity?")){
-  let {error}=await db.from("opportunities").delete().eq("id",o.dataset.op);
-  if(error)note(error.message,"error");
-  else{note("Opportunity deleted.","ok");await opportunities();}
- }
+Kind regards,
+B2B HERO
+mechemalacho@gmail.com`;
+});
+$("copyMessageBtn").addEventListener("click",async()=>{
+  const text=`Subject: ${$("messageSubject").value}\n\n${$("messageBody").value}`;
+  try{await navigator.clipboard.writeText(text);showNotice("appMessage","Message copied.","success");}
+  catch(e){showNotice("appMessage","Copy is unavailable in this browser. Select and copy the message manually.","error");}
+});
+$("openEmailBtn").addEventListener("click",()=>{
+  const email=$("messageEmail").value.trim();
+  if(!email){showNotice("appMessage","Enter the recipient's email address first.","error");return;}
+  const url="mailto:"+encodeURIComponent(email)+"?subject="+encodeURIComponent($("messageSubject").value)+"&body="+encodeURIComponent($("messageBody").value);
+  window.location.href=url;
 });
 
-$("createAccount").onclick=signup;
-$("signIn").onclick=signin;
-$("saveCompany").onclick=addCompany;
-$("saveOpportunity").onclick=addOpportunity;
-$("reload").onclick=load;
-$("signOut").onclick=async()=>{await db.auth.signOut();await session();};
+/* Public enquiry: opens an email for review, does not silently submit data */
+$("clientForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=formData(e.target);
+  const body=Object.entries(d).map(([k,v])=>`${k}: ${v}`).join("\n");
+  const url="mailto:mechemalacho@gmail.com?subject="+encodeURIComponent("New B2B HERO client enquiry")+"&body="+encodeURIComponent(body);
+  $("clientFeedback").textContent="Your email app is opening with your enquiry. Please review and send the email to complete your submission.";
+  $("clientFeedback").className="notice success";
+  window.location.href=url;
+});
 
-$("emailDraft").onclick=()=>{
- location.href=`mailto:${encodeURIComponent($("recipient").value.trim())}?subject=${encodeURIComponent($("mailSubject").value)}&body=${encodeURIComponent($("mailBody").value)}`;
-};
-
-$("copyDraft").onclick=async()=>{
- try{
-  await navigator.clipboard.writeText($("mailBody").value);
-  note("Message copied.","ok");
- }catch(e){
-  note("Clipboard access was blocked.","error");
- }
-};
-
-db.auth.onAuthStateChange(()=>setTimeout(session,0));
-session();
+/* Restore existing Supabase session */
+async function initialise(){
+  if(location.hash==="#admin"||location.hash.startsWith("#admin?"))showAdmin();
+  const {data:{session}}=await db.auth.getSession();
+  if(session){showAdmin();await enterWorkspace(session.user);}
+}
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+    $("dashboardArea").classList.add("hidden");
+    $("authArea").classList.remove("hidden");
+  }
+});
+initialise();
 </script>
 </body>
 </html>
