@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,14 +17,14 @@ a{color:inherit}
 .topbar{height:72px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:5}
 .logo{font-size:21px;font-weight:900;letter-spacing:2px}.logo span{color:var(--gold)}
 .navlinks{display:flex;align-items:center;gap:25px;font-size:13px}.navlinks a{text-decoration:none;color:#e5e8ee}
-.navbtn,.primary{background:var(--gold);color:#172033;border:0;border-radius:5px;padding:12px 18px;font-weight:800}
+.navbtn,.primary{background:var(--gold);color:#172033;border:0;border-radius:5px;padding:12px 18px;font-weight:800;text-decoration:none;display:inline-block}
 .secondary{background:white;border:1px solid var(--line);color:#253149;border-radius:5px;padding:10px 14px;font-weight:700}
 .hero{background:linear-gradient(120deg,#101827,#1d2d43);color:white;padding:95px 8% 90px}
 .hero-inner{max-width:1120px;margin:auto}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px}
 .hero h1{font-size:clamp(38px,6vw,68px);line-height:1.06;max-width:850px;margin:22px 0}
 .hero p{color:#cbd2dd;font-size:18px;line-height:1.8;max-width:680px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-actions a{text-decoration:none}.outline{border:1px solid #718096;color:white;background:transparent;border-radius:5px;padding:12px 18px;font-weight:700}
+.outline{border:1px solid #718096;color:white;background:transparent;border-radius:5px;padding:12px 18px;font-weight:700;text-decoration:none}
 .trust{display:flex;gap:35px;flex-wrap:wrap;margin-top:55px;color:#d9deea;font-size:12px;font-weight:800;letter-spacing:1px}
 .section{padding:75px 7%;max-width:1250px;margin:auto}
 .section h2{font-size:32px;margin:0 0 12px}.sub{color:var(--muted);line-height:1.7;max-width:720px}
@@ -43,7 +42,6 @@ a{color:inherit}
 .full{grid-column:1/-1}
 footer{background:var(--navy);color:#d1d7e1;padding:38px 7%;font-size:13px;line-height:1.9}
 footer a{color:var(--gold)}
-/* Admin */
 .admin-shell{min-height:100vh;background:#f3f5f8}
 .admin-head{background:var(--navy);color:white;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .admin-head small{color:#b8c2d2}
@@ -91,7 +89,7 @@ td button{margin:2px}
     <a href="#how">How it works</a>
     <a href="#roles">Specialists</a>
     <a href="#contact">Contact</a>
-    <a href="#admin" class="navbtn">Admin Login</a>
+    <button type="button" class="navbtn" onclick="showAdmin()">Admin Login</button>
   </nav>
 </header>
 
@@ -197,6 +195,7 @@ td button{margin:2px}
         <button class="side-btn" data-page="opportunities">Opportunities</button>
         <button class="side-btn" data-page="messages">Message centre</button>
       </aside>
+
       <div class="admin-main">
         <div id="appMessage" class="notice hidden"></div>
 
@@ -235,6 +234,7 @@ td button{margin:2px}
               <button class="primary" type="submit">Save company</button>
             </form>
           </div>
+
           <div class="panel">
             <h3>Import and export</h3>
             <p class="muted">Import a CSV with columns such as company, contact, email, country, industry, website, stage and notes. The company column is required.</p>
@@ -246,6 +246,7 @@ td button{margin:2px}
             </div>
             <div class="muted" id="importFeedback"></div>
           </div>
+
           <div class="panel">
             <h3>All companies</h3>
             <div class="toolbar">
@@ -288,7 +289,6 @@ td button{margin:2px}
               <div class="field"><label>Message purpose</label><select id="messagePurpose"><option>Business partnership</option><option>Marketing services</option><option>Investment opportunity</option><option>Supplier relationship</option><option>General introduction</option></select></div>
               <div class="field full"><label>Email subject</label><input id="messageSubject" value="Business opportunity | B2B HERO"></div>
               <div class="field full"><label>Message</label><textarea id="messageBody" style="min-height:190px">Hello,
-
 I hope you are doing well.
 
 I am reaching out from B2B HERO to explore a potential business conversation with your company.
@@ -296,7 +296,6 @@ I am reaching out from B2B HERO to explore a potential business conversation wit
 I would be pleased to share more information and learn whether this opportunity is relevant to your current priorities.
 
 Would you be open to a brief conversation?
-
 Kind regards,
 B2B HERO
 mechemalacho@gmail.com</textarea></div>
@@ -323,7 +322,6 @@ let currentUser = null;
 let companies = [];
 let opportunities = [];
 let isSignup = false;
-
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const showNotice = (id, message, type="") => {
@@ -360,6 +358,7 @@ function setAuthMode(signup){
   $("authPassword").autocomplete=signup?"new-password":"current-password";
 }
 $("authSwitch").addEventListener("click",e=>{e.preventDefault();setAuthMode(!isSignup);hideNotice("authMessage");});
+
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault(); hideNotice("authMessage");
   const email=$("authEmail").value.trim(), password=$("authPassword").value;
@@ -579,9 +578,7 @@ I hope you are doing well.
 I am reaching out from B2B HERO to explore ${opportunity} with ${name}.
 
 I would be pleased to share more information and learn whether this is relevant to your current business priorities.
-
 Would you be open to a brief conversation?
-
 Kind regards,
 B2B HERO
 mechemalacho@gmail.com`;
@@ -598,7 +595,7 @@ $("openEmailBtn").addEventListener("click",()=>{
   window.location.href=url;
 });
 
-/* Public enquiry: opens an email for review, does not silently submit data */
+/* Public enquiry form */
 $("clientForm").addEventListener("submit",e=>{
   e.preventDefault();
   const d=formData(e.target);
